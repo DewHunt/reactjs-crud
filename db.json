@@ -1,0 +1,25 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Dew Hunt",
+      "username": "dew",
+      "email": "dew.fog1553@gmail.com",
+      "age": "37"
+    },
+    {
+      "id": 2,
+      "name": "Khyrul Hasan Likhon",
+      "username": "likhon",
+      "email": "likhon.giantssoft@gmail.com",
+      "age": "39"
+    },
+    {
+      "id": 3,
+      "name": "Salhehin",
+      "username": "salhehin",
+      "email": "salhehin.giantssoft@gmail.com",
+      "age": "29"
+    }
+  ]
+}
