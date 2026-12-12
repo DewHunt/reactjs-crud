@@ -2,6 +2,9 @@
   "name": "react-crud",
   "private": true,
   "version": "0.0.0",
+  "engines": {
+    "node": ">=26.15.0"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
