@@ -1,25 +1,26 @@
 {
   "users": [
     {
-      "id": 1,
-      "name": "Dew Hunt",
-      "username": "dew",
+      "age": 37,
       "email": "dew.fog1553@gmail.com",
-      "age": "37"
+      "username": "dew",
+      "name": "Dew Hunt",
+      "id": "1"
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "Khyrul Hasan Likhon",
       "username": "likhon",
       "email": "likhon.giantssoft@gmail.com",
       "age": "39"
     },
     {
-      "id": 3,
+      "id": "3",
       "name": "Salhehin",
       "username": "salhehin",
       "email": "salhehin.giantssoft@gmail.com",
       "age": "29"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

@@ -1,42 +1,68 @@
 import { Button } from "primereact/button";
 import { Column } from "primereact/column";
+import { confirmDialog } from "primereact/confirmdialog";
 import { DataTable } from "primereact/datatable";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
 
-export default function UsersList() {
+export default function UsersList({ toast }) {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    let ignore = false;
-    const loadUsers = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const response = await api.get("/users");
-        if (!ignore) {
-          setUsers(response.data);
-        }
-      } catch (error) {
-        if (!ignore) {
-          setError(error.message || "Failed to load users");
-        }
-      } finally {
-        if (!ignore) {
-          setLoading(false);
-        }
+  const loadUsers = useCallback(async (signal) => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const response = await api.get("/users", { signal });
+      setUsers(response.data);
+    } catch (error) {
+      if (signal?.aborted) return;
+
+      setError(error.message || "Failed to load users");
+    } finally {
+      if (!signal?.aborted) {
+        setLoading(false);
       }
-    };
-    loadUsers();
+    }
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    (async () => {
+      loadUsers(controller.signal);
+    })();
 
     return () => {
-      ignore = true;
+      controller.abort();
     };
-  }, []);
+  }, [loadUsers]);
+
+  const deleteUser = (id) => {
+    confirmDialog({
+      message: "Are you sure you want to delete this user?",
+      header: "Delete confirmation",
+      icon: "pi pi-exclamation-triangle",
+      accept: async () => {
+        try {
+          await api.delete(`/users/${id}`);
+          toast.current.show({
+            severity: "success",
+            summary: "Deleted",
+            detail: "User deleted successfully",
+            life: 2000,
+          });
+          await loadUsers();
+        } catch (error) {
+          setError(error.message || "Failed to delete user");
+        }
+      },
+    });
+  };
 
   const actionsTemplate = (rowData) => (
     <>
@@ -48,7 +74,14 @@ export default function UsersList() {
         raised
         onClick={() => navigate(`/edit/${rowData.id}`)}
       />
-      <Button className="p-button-sm p-button-danger" icon="pi pi-trash" outlined rounded raised />
+      <Button
+        className="p-button-sm p-button-danger"
+        icon="pi pi-trash"
+        outlined
+        rounded
+        raised
+        onClick={() => deleteUser(rowData.id)}
+      />
     </>
   );
 
